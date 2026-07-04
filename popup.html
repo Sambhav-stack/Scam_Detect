@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sponsor Credibility Scanner</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+<main class="app">
+
+  <header class="header">
+    <div class="logo">🔎</div>
+    <div>
+      <h1>Sponsor Credibility Scanner</h1>
+      <p class="subtitle">Current tab analysis</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <span class="label" id="pageLabel">Page</span>
+    <p id="pageTitle" class="domain">Click "Scan This Page" to begin</p>
+    <p id="url" class="url"></p>
+  </section>
+
+  <button id="scanBtn">Scan This Page</button>
+
+  <section id="status" class="card status-card hidden">
+    <div class="spinner"></div>
+    <p>Analyzing page...</p>
+  </section>
+
+  <section id="results" class="results hidden">
+
+    <section class="card">
+      <div class="score-row">
+        <span id="scoreValue">--</span><span class="pct">%</span>
+      </div>
+
+      <div class="verdict-row">
+        <span class="label">Flagged</span>
+        <span id="flagged" class="badge">—</span>
+      </div>
+
+      <div class="verdict-row">
+        <span class="label">Risk Level</span>
+        <span id="riskLevel" class="badge">—</span>
+      </div>
+
+      <div class="verdict-row">
+        <span class="label">Signal Coverage</span>
+        <span id="signalCoverage" class="metric">—</span>
+      </div>
+    </section>
+
+    <section id="domainCard" class="card hidden">
+      <span class="label">Domain Intelligence</span>
+      <div class="verdict-row">
+        <span>Age</span>
+        <span id="domainAge">—</span>
+      </div>
+      <div class="verdict-row">
+        <span>Registered</span>
+        <span id="creationDate">—</span>
+      </div>
+    </section>
+
+    <section id="sslCard" class="card hidden">
+      <span class="label">SSL Security</span>
+      <div class="verdict-row">
+        <span>Status</span>
+        <span id="sslValid">—</span>
+      </div>
+      <div class="verdict-row">
+        <span>Issuer</span>
+        <span id="sslIssuer">—</span>
+      </div>
+      <div class="verdict-row">
+        <span>Expires In</span>
+        <span id="sslExpiry">—</span>
+      </div>
+    </section>
+
+    <section id="socialCard" class="card hidden">
+      <span class="label">Social Signals</span>
+      <div class="verdict-row">
+        <span>Followers</span>
+        <span id="followerCount">—</span>
+      </div>
+      <div class="verdict-row">
+        <span>Verified</span>
+        <span id="verifiedBadge">—</span>
+      </div>
+      <div class="verdict-row">
+        <span>Bio link</span>
+        <span id="bioLink">—</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="label">Findings</span>
+      <ul id="reasons" class="reasons"></ul>
+    </section>
+
+    <section class="card review-card">
+      <span class="label">Review</span>
+      <p id="reviewText"></p>
+    </section>
+
+  </section>
+
+  <section id="error" class="card error-card hidden">
+    <span class="label">Error</span>
+    <p id="errorMessage"></p>
+    <button id="retryButton">Retry</button>
+  </section>
+
+</main>
+
+<script src="popup.js"></script>
+</body>
+</html>

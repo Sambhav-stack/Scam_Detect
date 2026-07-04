@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Sponsor Credibility Scanner",
+  "version": "0.1.0",
+  "description": "Scans a brand/sponsor's website for credibility signals before you accept a deal.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>", "https://rdap.org/*", "https://crt.sh/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Scan Sponsor Credibility"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
